@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket | Spending tracker</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><b><span>◩</span> Pocket</b><input type="month" id="month" aria-label="View month"></header>
+<section><small>MONTHLY SPENDING</small><h1 id="total">$0.00</h1>
+<div id="bar"></div><div id="breakdown"></div></section>
+<article>
+<form id="expense">
+<h2>Add expense</h2>
+<label>Description<input id="item" required maxlength="70" placeholder="e.g. Lunch" pattern=".*\S.*"></label>
+<label>Amount (USD)<input id="amount" type="number" required min=".01" max="999999999" step=".01" placeholder="0.00"></label>
+<label>Category<select id="category"></select></label>
+<label>Date<input type="date" id="date" required></label>
+<button>+ Add expense</button>
+</form>
+<aside><h2>Transactions</h2><div id="list" aria-live="polite"></div></aside>
+</article>
+<footer>Saved only in this browser on this device.</footer>
+</main>
+<script src="app.js"></script>
+</html>
