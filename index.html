@@ -8,6 +8,17 @@
 <header><b><span>◩</span> Pocket</b><input type="month" id="month" aria-label="View month"></header>
 <section><small>MONTHLY SPENDING</small><h1 id="total">$0.00</h1>
 <div id="bar"></div><div id="breakdown"></div></section>
+<section id="budget">
+  <form id="budgetForm">
+    <label for="limit">Monthly budget (USD)</label>
+    <input id="limit" type="number" min="0.01" max="999999999" step="0.01" required placeholder="0.00">
+    <button>Save budget</button>
+  </form>
+  <div id="usage" aria-live="polite" hidden>
+    <progress id="meter" aria-label="Monthly budget used"></progress>
+    <div id="balance"></div>
+  </div>
+</section>
 <article>
 <form id="expense">
 <h2>Add expense</h2>

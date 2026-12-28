@@ -26,4 +26,20 @@ button:hover{filter:brightness(.92)}
 #list small{display:block;margin-top:4px;font-weight:400}
 #list button{width:auto;background:#f6f5ef;margin:0;padding:3px 10px;font-size:19px}
 footer{text-align:center}
+#budget{background:white;color:#183932;margin-top:20px;padding:20px 28px}
+#budgetForm{display:flex;align-items:center;gap:12px;width:100%;padding:0;flex-wrap:wrap}
+#budgetForm label{margin:0 auto 0 0;font-weight:650;font-size:17px}
+#budgetForm input{width:150px;min-width:0;margin:0}
+#budgetForm button{width:auto;margin:0}
+#meter{display:block;width:100%;height:16px;margin:16px 0 6px}
+#meter.green{accent-color:#248454}
+#meter.yellow{accent-color:#f2c022}
+#meter.red{accent-color:#d43235}
+#meter.red + #balance{color:#ad2427;font-weight:650}
+#balance{font-size:14px}
+@media(max-width:600px){
+  #budget{padding:19px}
+  #budgetForm label{width:100%}
+  #budgetForm input{flex:1}
+}
 @media(max-width:700px){article{display:block}form{width:100%;margin-bottom:18px}section,form,aside{padding:19px}header{gap:5px;font-size:22px}header input{max-width:55%}}
