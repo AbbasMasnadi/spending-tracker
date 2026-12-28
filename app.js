@@ -1,4 +1,5 @@
 const categories = {
+  Entertainment: "#f0a8dc",
   Food: "#b5ee88",
   Transport: "#91ccff",
   Shopping: "#ffb48e",
