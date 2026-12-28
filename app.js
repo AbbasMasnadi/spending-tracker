@@ -15,7 +15,8 @@ const key = "pocket.expenses.v1"
 let entries = JSON.parse(localStorage.getItem(key) || "[]")
 const today = new Date()
 get("date").value = new Date(today - today.getTimezoneOffset()*60000).toISOString().slice(0,10)
-get("month").value = get("date").value.slice(0,7)
+const currentMonth = get("date").value.slice(0,7)
+get("month").value = currentMonth
 for (const name of Object.keys(categories)) get("category").add(new Option(name, name))
 
 function add(parent, tag, text = "") {
@@ -37,11 +38,43 @@ function save(next) {
   return true
 }
 
+const budgetKey = () => "pocket.budget.v1." + get("month").value
+
+get("budgetForm").onsubmit = event => {
+  event.preventDefault()
+  const cents = Math.round(get("limit").valueAsNumber * 100)
+  try {
+    localStorage.setItem(budgetKey(), String(cents))
+  } catch {
+    alert("Could not save budget. Check browser storage.")
+    return
+  }
+  render()
+}
+
+function renderBudget(total) {
+  const limit = Number(localStorage.getItem(budgetKey()))
+  get("limit").value = limit ? (limit / 100).toFixed(2) : ""
+  get("usage").hidden = !limit
+  if (!limit) return
+
+  const meter = get("meter")
+  meter.max = limit
+  meter.value = Math.min(total, limit)
+  meter.className = total >= limit ? "red" : total * 4 >= limit * 3 ? "yellow" : "green"
+  const percent = Math.floor(total * 100 / limit)
+  const remaining = total > limit
+    ? "Over budget by " + money(total - limit)
+    : money(limit - total) + " left"
+  get("balance").textContent = remaining + " · " + percent + "% of " + money(limit) + " used"
+}
+
 function render() {
   const visible = entries.filter(e => e.date.slice(0,7) === get("month").value)
     .sort((a,b) => b.date.localeCompare(a.date))
   const total = visible.reduce((sum,e) => sum + e.cents, 0)
   get("total").textContent = money(total)
+  renderBudget(total)
   const list = get("list")
   list.replaceChildren()
   get("bar").replaceChildren()
@@ -71,7 +104,10 @@ function render() {
   }
 }
 
-get("month").onchange = render
+get("month").onchange = () => {
+  if (!get("month").value) get("month").value = currentMonth
+  render()
+}
 get("expense").onsubmit = event => {
   event.preventDefault()
   const date = get("date").value
